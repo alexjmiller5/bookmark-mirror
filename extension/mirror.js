@@ -35,7 +35,8 @@ function desiredEntries(rows) {
     const url = new URL(row.url.trim());
     if (!['http:', 'https:'].includes(url.protocol)) throw new Error('Mirror URL must use HTTP(S)');
     const title = nonempty(row.title) ? row.title : nonempty(row.description) ? row.description : url.href;
-    for (const tag of tags.length ? tags : ['Untagged']) {
+    const topics = tags.filter((tag) => tag !== 'Github');
+    for (const tag of topics.length ? topics : ['Untagged']) {
       const entry = { rowId, tag, title, url: url.href };
       desired.set(keyOf(entry), entry);
     }

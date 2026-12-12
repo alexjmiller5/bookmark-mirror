@@ -66,6 +66,28 @@ describe('syncMirror', () => {
     expect(c.events.filter(([type]) => type !== 'persist')).toEqual([]);
   });
 
+  test('moves managed GitHub bookmarks to topics or Untagged and preserves personal links', async () => {
+    const c = chrome();
+    const folder = c.seed({ parentId: c.barId, title: 'Github' });
+    const url = 'https://github.com/example/repo';
+    const managed = c.seed({ parentId: folder, title: 'Example', url });
+    const personal = c.seed({ parentId: folder, title: 'Personal', url });
+    c.data.mirrorState = {
+      version: 1,
+      folders: [{ id: folder, parentId: c.barId, title: 'Github' }],
+      links: [{ id: managed, parentId: folder, rowId: 'r1', tag: 'Github', title: 'Example', url }],
+    };
+    const rows = [
+      row({ url, tags: ['Github', 'Reading'] }),
+      row({ id: 'r2', url: 'https://github.com/example/another', tags: ['Github'] }),
+    ];
+
+    expect(await sync(c.api, rows)).toMatchObject({ bookmarks: 2, created: 2, removed: 1 });
+    expect(c.children(folder).map((n) => n.id)).toEqual([personal]);
+    expect(c.children(c.barId).map((n) => n.title).sort()).toEqual(['Github', 'Reading', 'Untagged']);
+    expect(await sync(c.api, rows)).toMatchObject({ created: 0, updated: 0, removed: 0 });
+  });
+
   test('falls back to id 1 and fails safely without a bar', async () => {
     const fallback = chrome({ barId: '1', folderType: false });
     await sync(fallback.api, [row()]);

@@ -1,8 +1,9 @@
 # Bookmark Mirror
 
 Manifest V3 extension mirroring soma bookmarks into native Chrome tag
-folders directly on the bookmarks bar. No enclosing folder. Untagged rows
-use an Untagged folder. Existing user bookmarks are preserved.
+folders directly on the bookmarks bar. The `Github` source tag is excluded
+from Chrome folders. Rows without topic tags use Untagged. Existing user
+bookmarks are preserved.
 
 - Plain ES modules under extension/, no runtime dependencies or build step.
 - Tests use Bun; test before implementation. just test/check/build.

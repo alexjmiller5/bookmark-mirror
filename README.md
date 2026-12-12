@@ -3,7 +3,8 @@
 A Chrome extension that mirrors soma bookmarks into native folders on the
 bookmarks bar and captures pages with tags. Tag folders sit directly on the
 bar, with no enclosing folder. Bookmarks with multiple tags appear in each
-matching folder; untagged bookmarks use **Untagged**.
+matching folder. The source tag `Github` does not create a folder.
+Bookmarks without a topic use **Untagged**.
 
 ## Connect
 
